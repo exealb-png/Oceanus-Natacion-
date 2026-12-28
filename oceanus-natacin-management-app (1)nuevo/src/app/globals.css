@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Outfit", "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ocean-50: #f0f8fb;
+  --color-ocean-100: #dceef4;
+  --color-ocean-200: #b9dbe8;
+  --color-ocean-300: #8ac1d6;
+  --color-ocean-400: #4e9fbb;
+  --color-ocean-500: #2b83a1;
+  --color-ocean-600: #1f6884;
+  --color-ocean-700: #1a546b;
+  --color-ocean-800: #123c4f;
+  --color-ocean-900: #0c2b39;
+  --color-ocean-950: #061a24;
+
+  --color-lagoon-50: #eefdfb;
+  --color-lagoon-100: #d2f8f4;
+  --color-lagoon-200: #a9f0e9;
+  --color-lagoon-300: #72e0d8;
+  --color-lagoon-400: #38c6c0;
+  --color-lagoon-500: #1eaaa6;
+  --color-lagoon-600: #158885;
+
+  --color-sand-100: #f8ecd9;
+  --color-coral-400: #ff9a7b;
+  --color-coral-500: #f4744f;
+  --color-coral-600: #d95a37;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-ocean-50);
+    color: var(--color-ocean-950);
+  }
+
+  ::selection {
+    background-color: var(--color-lagoon-200);
+    color: var(--color-ocean-950);
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.45;
+    cursor: pointer;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes oceanus-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: oceanus-rise 0.35s ease-out both;
+}
+
+@keyframes oceanus-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade {
+  animation: oceanus-fade 0.2s ease-out both;
+}
+
+@keyframes oceanus-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-pop {
+  animation: oceanus-pop 0.22s ease-out both;
+}
